@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellAI - Health Assistant</title>
+    <!-- Material Design 3 Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Material Design 3 Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Material Design 3 Color Tokens - Subtle Health Green Theme */
+            --md-sys-color-primary: #4A6741;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #D1E7CD;
+            --md-sys-color-on-primary-container: #2D3A28;
+            --md-sys-color-secondary: #5A7A52;
+            --md-sys-color-on-secondary: #FFFFFF;
+            --md-sys-color-secondary-container: #DCE8D9;
+            --md-sys-color-on-secondary-container: #2D3A28;
+            --md-sys-color-tertiary: #6B8A63;
+            --md-sys-color-on-tertiary: #FFFFFF;
+            --md-sys-color-tertiary-container: #E0E9DD;
+            --md-sys-color-on-tertiary-container: #4A6741;
+            --md-sys-color-error: #BA1A1A;
+            --md-sys-color-on-error: #FFFFFF;
+            --md-sys-color-error-container: #FFDAD6;
+            --md-sys-color-on-error-container: #410002;
+            --md-sys-color-surface: #FFFBFE;
+            --md-sys-color-on-surface: #1C1B1F;
+            --md-sys-color-surface-variant: #E7E0EC;
+            --md-sys-color-on-surface-variant: #49454F;
+            --md-sys-color-outline: #79747E;
+            --md-sys-color-outline-variant: #CAC4D0;
+            --md-sys-color-shadow: #000000;
+            --md-sys-color-scrim: #000000;
+            --md-sys-color-inverse-surface: #313033;
+            --md-sys-color-inverse-on-surface: #F4EFF4;
+            --md-sys-color-inverse-primary: #D0BCFF;
+            
+            /* Material Design 3 Typography */
+            --md-sys-typescale-display-large-font: 'Roboto', sans-serif;
+            --md-sys-typescale-display-large-size: 57px;
+            --md-sys-typescale-display-large-weight: 400;
+            --md-sys-typescale-display-large-line-height: 64px;
+            --md-sys-typescale-display-large-tracking: -0.25px;
+            
+            --md-sys-typescale-headline-large-font: 'Roboto', sans-serif;
+            --md-sys-typescale-headline-large-size: 32px;
+            --md-sys-typescale-headline-large-weight: 400;
+            --md-sys-typescale-headline-large-line-height: 40px;
+            --md-sys-typescale-headline-large-tracking: 0px;
+            
+            --md-sys-typescale-title-large-font: 'Roboto', sans-serif;
+            --md-sys-typescale-title-large-size: 22px;
+            --md-sys-typescale-title-large-weight: 400;
+            --md-sys-typescale-title-large-line-height: 28px;
+            --md-sys-typescale-title-large-tracking: 0px;
+            
+            --md-sys-typescale-body-large-font: 'Roboto', sans-serif;
+            --md-sys-typescale-body-large-size: 16px;
+            --md-sys-typescale-body-large-weight: 400;
+            --md-sys-typescale-body-large-line-height: 24px;
+            --md-sys-typescale-body-large-tracking: 0.5px;
+            
+            --md-sys-typescale-label-large-font: 'Roboto', sans-serif;
+            --md-sys-typescale-label-large-size: 14px;
+            --md-sys-typescale-label-large-weight: 500;
+            --md-sys-typescale-label-large-line-height: 20px;
+            --md-sys-typescale-label-large-tracking: 0.1px;
+            
+            /* Material Design 3 Elevation */
+            --md-sys-elevation-level0: none;
+            --md-sys-elevation-level1: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level2: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level3: 0px 1px 3px 0px rgba(0, 0, 0, 0.3), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level4: 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 6px 10px 4px rgba(0, 0, 0, 0.15);
+            --md-sys-elevation-level5: 0px 4px 4px 0px rgba(0, 0, 0, 0.3), 0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+            
+            /* Material Design 3 Shape */
+            --md-sys-shape-corner-extra-small: 4px;
+            --md-sys-shape-corner-small: 8px;
+            --md-sys-shape-corner-medium: 12px;
+            --md-sys-shape-corner-large: 16px;
+            --md-sys-shape-corner-extra-large: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--md-sys-typescale-body-large-font);
+            font-size: var(--md-sys-typescale-body-large-size);
+            font-weight: var(--md-sys-typescale-body-large-weight);
+            line-height: var(--md-sys-typescale-body-large-line-height);
+            letter-spacing: var(--md-sys-typescale-body-large-tracking);
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(74, 103, 65, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(107, 138, 99, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(90, 122, 82, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #f0f4f0 0%, #e8f0e8 50%, #dde8dd 100%);
+            color: var(--md-sys-color-on-surface);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 60% 30%, rgba(74, 103, 65, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 30% 70%, rgba(107, 138, 99, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(90, 122, 82, 0.08) 0%, transparent 40%);
+            backdrop-filter: blur(1px);
+            pointer-events: none;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 800px;
+            height: 80vh;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            box-shadow: 
+                0 8px 32px 0 rgba(74, 103, 65, 0.15),
+                0 4px 16px 0 rgba(74, 103, 65, 0.1),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            pointer-events: none;
+        }
+
+        .chat-header {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            padding: 24px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-header .material-icons {
+            font-size: 32px;
+        }
+
+        .chat-header h1 {
+            font-family: var(--md-sys-typescale-title-large-font);
+            font-size: var(--md-sys-typescale-title-large-size);
+            font-weight: var(--md-sys-typescale-title-large-weight);
+            line-height: var(--md-sys-typescale-title-large-line-height);
+            letter-spacing: var(--md-sys-typescale-title-large-tracking);
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 8px;
+            color: var(--md-sys-color-on-primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+
+        .message.user .message-avatar {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: var(--md-sys-shape-corner-large);
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .message.bot .message-content {
+            background: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            border-bottom-left-radius: var(--md-sys-shape-corner-extra-small);
+        }
+
+        .message.user .message-content {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border-bottom-right-radius: var(--md-sys-shape-corner-extra-small);
+        }
+
+        .message-sender {
+            font-family: var(--md-sys-typescale-label-large-font);
+            font-size: var(--md-sys-typescale-label-large-size);
+            font-weight: var(--md-sys-typescale-label-large-weight);
+            line-height: var(--md-sys-typescale-label-large-line-height);
+            letter-spacing: var(--md-sys-typescale-label-large-tracking);
+            margin-bottom: 4px;
+            opacity: 0.8;
+        }
+
+        .disclaimer-text {
+            font-size: 11px;
+            color: var(--md-sys-color-error);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--md-sys-color-error);
+            opacity: 0.8;
+        }
+
+        .chat-input {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            position: relative;
+            z-index: 1;
+        }
+
+        .input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            font-family: var(--md-sys-typescale-body-large-font);
+            font-size: var(--md-sys-typescale-body-large-size);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: var(--md-sys-color-on-surface);
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-input input:focus {
+            border-color: var(--md-sys-color-primary);
+            border-width: 2px;
+        }
+
+        .chat-input input::placeholder {
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .send-button {
+            width: 48px;
+            height: 48px;
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .send-button:hover {
+            background: var(--md-sys-color-primary);
+            box-shadow: var(--md-sys-elevation-level2);
+            transform: translateY(-1px);
+        }
+
+        .send-button:active {
+            transform: translateY(0);
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .send-button:disabled {
+            background: var(--md-sys-color-surface-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            color: var(--md-sys-color-on-surface-variant);
+            font-style: italic;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--md-sys-color-primary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .quick-actions {
+            padding: 12px 16px;
+            background: var(--md-sys-color-surface-variant);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .quick-action-btn {
+            padding: 8px 16px;
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border: none;
+            border-radius: var(--md-sys-shape-corner-extra-large);
+            font-family: var(--md-sys-typescale-label-large-font);
+            font-size: var(--md-sys-typescale-label-large-size);
+            font-weight: var(--md-sys-typescale-label-large-weight);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .quick-action-btn:hover {
+            background: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+
+        .quick-action-btn:active {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        .quick-action-btn .material-icons {
+            font-size: 16px;
+        }
+
+        /* Material Design 3 Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 8px;
+            }
+            
+            .chat-container {
+                height: 90vh;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .quick-actions {
+                justify-content: center;
+            }
+            
+            .chat-header {
+                padding: 16px;
+            }
+            
+            .chat-header h1 {
+                font-size: 20px;
+            }
+        }
+
+        /* Material Design 3 Dark Mode Support - Subtle Health Green Theme */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --md-sys-color-primary: #B5C9B1;
+                --md-sys-color-on-primary: #1A2E16;
+                --md-sys-color-primary-container: #2D3A28;
+                --md-sys-color-on-primary-container: #D1E7CD;
+                --md-sys-color-secondary: #9BB396;
+                --md-sys-color-on-secondary: #1A2E16;
+                --md-sys-color-secondary-container: #4A6741;
+                --md-sys-color-on-secondary-container: #DCE8D9;
+                --md-sys-color-tertiary: #8FA68A;
+                --md-sys-color-on-tertiary: #1A2E16;
+                --md-sys-color-tertiary-container: #5A7A52;
+                --md-sys-color-on-tertiary-container: #E0E9DD;
+                --md-sys-color-error: #F2B8B5;
+                --md-sys-color-on-error: #601410;
+                --md-sys-color-error-container: #8C1D18;
+                --md-sys-color-on-error-container: #FFDAD6;
+                --md-sys-color-surface: #1C1B1F;
+                --md-sys-color-on-surface: #E6E1E5;
+                --md-sys-color-surface-variant: #49454F;
+                --md-sys-color-on-surface-variant: #CAC4D0;
+                --md-sys-color-outline: #938F99;
+                --md-sys-color-outline-variant: #49454F;
+                --md-sys-color-shadow: #000000;
+                --md-sys-color-scrim: #000000;
+                --md-sys-color-inverse-surface: #E6E1E5;
+                --md-sys-color-inverse-on-surface: #313033;
+                --md-sys-color-inverse-primary: #6750A4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="logo-container">
+                <img src="/static/logo2.png" alt="WellAI Logo" class="logo">
+                <h1>WellAI</h1>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-avatar">
+                    <span class="material-icons">smart_toy</span>
+                </div>
+                <div class="message-content">
+                    <div class="message-sender">WellAI</div>
+                    Hello! I'm WellAI, your health assistant. I can provide general health information, tips, and answer questions about wellness. How can I help you today?
+                </div>
+            </div>
+        </div>
+        
+        <div class="typing-indicator" id="typingIndicator">
+            <span class="material-icons">smart_toy</span>
+            <span>WellAI is typing</span>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickMessage('tip')">
+                <span class="material-icons">lightbulb</span>
+                Health Tip
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('topics')">
+                <span class="material-icons">topic</span>
+                Topics
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('Hello')">
+                <span class="material-icons">waving_hand</span>
+                Hello
+            </button>
+        </div>
+        
+        <div class="chat-input">
+            <div class="input-container">
+                <input type="text" id="messageInput" placeholder="Ask me about health, nutrition, exercise, or wellness..." maxlength="500">
+            </div>
+            <button class="send-button" id="sendButton" onclick="sendMessage()">
+                <span class="material-icons">send</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function addMessage(sender, message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender.toLowerCase()}`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'message-avatar';
+            if (sender.toLowerCase() === 'bot') {
+                avatarDiv.innerHTML = '<span class="material-icons">smart_toy</span>';
+            } else {
+                avatarDiv.innerHTML = '<span class="material-icons">person</span>';
+            }
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            const senderDiv = document.createElement('div');
+            senderDiv.className = 'message-sender';
+            senderDiv.textContent = sender;
+            
+            contentDiv.appendChild(senderDiv);
+            
+            // Check if message contains disclaimer and format it
+            if (message.includes('⚠️  IMPORTANT MEDICAL DISCLAIMER ⚠️')) {
+                const parts = message.split('⚠️  IMPORTANT MEDICAL DISCLAIMER ⚠️');
+                const mainMessage = parts[0].trim();
+                const disclaimer = '⚠️  IMPORTANT MEDICAL DISCLAIMER ⚠️' + parts[1];
+                
+                contentDiv.appendChild(document.createTextNode(mainMessage));
+                
+                const disclaimerDiv = document.createElement('div');
+                disclaimerDiv.className = 'disclaimer-text';
+                disclaimerDiv.textContent = disclaimer;
+                contentDiv.appendChild(disclaimerDiv);
+            } else {
+                contentDiv.appendChild(document.createTextNode(message));
+            }
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            // Add user message
+            addMessage('User', message);
+            input.value = '';
+            
+            // Show typing indicator
+            showTyping();
+            
+            // Send to server
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTyping();
+                addMessage('WellAI', data.response);
+            })
+            .catch(error => {
+                hideTyping();
+                addMessage('WellAI', 'Sorry, I encountered an error. Please try again.');
+                console.error('Error:', error);
+            });
+        }
+
+        function sendQuickMessage(message) {
+            document.getElementById('messageInput').value = message;
+            sendMessage();
+        }
+
+        // Allow sending message with Enter key
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Auto-focus input
+        document.getElementById('messageInput').focus();
+    </script>
+</body>
+</html>
